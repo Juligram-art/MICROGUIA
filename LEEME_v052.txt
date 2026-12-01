@@ -1,0 +1,2 @@
+MICROGUIA v0.5.2: vista ligera ajustada al móvil de los cinco PDF, con botón Volver fijo y acceso al PDF original. Los archivos PDF y el video.mp4 no han sido modificados. Los PDF ya no se descargan todos al instalar la app.
+No publicar sin revisar la autorización de los contenidos y teléfonos internos.
