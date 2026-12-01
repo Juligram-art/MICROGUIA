@@ -1,0 +1,17 @@
+MICROGUÍA v0.5 — DEMO PARA REVISIÓN (NO PUBLICADA)
+
+NOVEDADES
+- Bacteriemias y sepsis > Hemocultivos / Catéteres intravasculares, con iconos SVG 3D mate.
+- Catéteres: menú preparado, documentación pendiente de integración.
+- Hemocultivos: fichas nuevas en PDF (adultos, pediatría, material, QUÉ NO HACER y transporte).
+- Vídeo media/video.mp4: conservado sin cambios respecto a v0.4.2.
+- Contactos: sección 41841 L-V 8-15; guardia residente 81841 24x7; guardia adjunto 854317 (sin horario aportado).
+- Caché v050 para facilitar actualización en iPhone.
+
+PRUEBA LOCAL
+Abrir index.html desde Safari (Archivo > Abrir archivo...). Los PDF pueden abrirse a pantalla completa mediante su botón.
+
+PUBLICACIÓN EN GITHUB
+Subir TODO el contenido de este paquete a la raíz del repositorio (no subir el ZIP como un archivo). Mantener las rutas de carpeta. No publicar hasta revisión y confirmación de autorización institucional, especialmente números de teléfono y protocolos.
+
+La información clínica de los PDF procede íntegramente de los archivos facilitados y todavía requiere validación institucional.
