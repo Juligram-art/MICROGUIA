@@ -1,6 +1,6 @@
-const CACHE='microguia-v052';
+const CACHE='microguia-v053';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-32.png',
-'./media/preview/adultos.webp','./media/preview/pediatria.webp','./media/preview/material.webp','./media/preview/no-hacer.webp','./media/preview/transport.webp',
+'./media/preview/adultos.webp','./media/preview/pediatria.webp','./media/preview/material.webp','./media/preview/no-hacer.webp','./media/preview/transport.webp','./media/preview/cateter-procedimiento.webp','./media/preview/cateter-no-hacer.webp',
 ...Array.from({length:10},(_,i)=>'./assets/sindrome-'+(i+1)+'.png')];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('microguia-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

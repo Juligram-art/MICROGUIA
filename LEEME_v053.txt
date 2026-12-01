@@ -1,0 +1,3 @@
+MICROGUÍA v0.5.3: se incluyen dos fichas de catéter intravascular y acceso a contactos desde la sección catéteres. Se corrigen extensiones de Hemocultivos: sección 441841 y residente 851841. Guardia de adjunto 854317. El vídeo no se ha modificado.
+
+Subir el CONTENIDO del paquete de actualización a la raíz del repositorio, conservando las subcarpetas media/ y media/preview/.
