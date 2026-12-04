@@ -53,11 +53,90 @@ body[data-context="warning"]{--section-tint:#fae8d7;--section-hi:#fff9f3;--secti
 .document-preview{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:top;border-radius:11px;background:white}
 .document-links{display:flex;flex-wrap:wrap;gap:10px;margin:13px 0}.document-links .action{margin:0;flex:1;min-width:132px;text-align:center;padding:11px 9px;font-size:13px}
 .document-help{color:#5d7781;font-size:12px;line-height:1.45}
+/* SNC uses EXACT SAME .item .visual-icon structure as Bacteriemias. Only palette changes. */
+body[data-context="snc"]{--section-tint:#f5f4f3;--section-hi:#ffffff;--section-edge:#e4e3e1;--section-icon:#54738c;--section-shadow:#69788620}
+.snc-copy{border:1px solid #e8e8e5;border-radius:22px;background:linear-gradient(155deg,#fff,#fafaf9);box-shadow:inset 0 2px 2px white,0 5px 13px #34444c12;padding:18px;margin:12px 0 17px;color:#213e4b}
+.snc-copy h3{margin:0 0 11px;color:#153e4c;font-size:18px}
+.snc-copy p{margin:8px 0;font-size:14px}.snc-copy ul{padding-left:20px;margin:8px 0}.snc-copy li{margin:8px 0;line-height:1.55;font-size:14px}
+.snc-copy .highlight{display:inline-block;background:#f2e4e8;padding:2px 7px;border-radius:8px;font-weight:750;color:#864c61}
+.snc-table{border-collapse:collapse;width:100%;font-size:14px}.snc-table th,.snc-table td{border-bottom:1px solid #e1e6e9;text-align:left;padding:11px 6px}.snc-table th{color:#314e5b}.snc-table td:last-child{font-weight:750;white-space:nowrap}
+.snc-figure{display:block;width:100%;height:auto;object-fit:contain;background:white;border-radius:15px}
+.snc-figure-panel{border:1px solid #e4e9e9;background:#fff;border-radius:22px;box-shadow:0 6px 14px #2b46501b;padding:8px}
+@media (max-width:390px){.snc-copy{padding:14px}.snc-copy li{font-size:13px}}
+
+/* v0.5.9 — REPRODUCCIÓN DEL DISEÑO APROBADO SNC, gris perla 3D (sin azules verdosos). */
+body[data-context="snc"]{--section-tint:#ececed;--section-hi:#ffffff;--section-edge:#d6d7da;--section-shadow:#4d556022;--section-icon:#555f69}
+body[data-context="snc"] .item.snc-nav{background:linear-gradient(165deg,#fff 0%,#f7f7f8 42%,#e6e7e9 100%);border:1px solid #d5d7da;min-height:110px;border-radius:26px;box-shadow:inset 0 2px 3px #fff, inset 0 -2px 3px #a0a5ae16,0 3px 0 #a6aab14a,0 8px 17px #3e4e5920;padding:13px 18px;gap:18px}
+body[data-context="snc"] .item.snc-nav::before{border-top-color:#fff;opacity:.9}
+body[data-context="snc"] .item.snc-nav .ico{background:linear-gradient(145deg,#fff,#f8f8f8);border:1px solid #fefefe;border-radius:25px;box-shadow:0 4px 10px #46525b24,inset 0 2px 2px #fff;width:82px;height:82px;overflow:hidden;padding:0}
+body[data-context="snc"] .item.snc-nav .ico img{display:block;width:100%;height:100%;object-fit:cover;border-radius:23px}
+body[data-context="snc"] .item.snc-nav .ico svg{width:53px;height:53px;filter:drop-shadow(1px 3px 3px #44505b27)}
+body[data-context="snc"] .item.snc-nav strong{color:#143b49;font-size:18px}
+body[data-context="snc"] .item.snc-nav small{color:#647585;font-size:13px}
+body[data-context="snc"] .item.snc-nav>span:last-child{color:#6c7d87}
+body[data-context="snc"] .snc-title .section-glyph{width:84px;height:84px;border-radius:50%;background:#fff;box-shadow:0 5px 13px #37424d27;overflow:hidden;padding:0}
+body[data-context="snc"] .snc-title .section-glyph img{display:block;width:100%;height:100%;object-fit:contain}
+body[data-context="snc"] .snc-copy{border-color:#dfe0e3;background:linear-gradient(150deg,#fff,#f5f5f6)}
+@media(max-width:390px){body[data-context="snc"] .item.snc-nav{padding:10px 12px;gap:12px;min-height:96px}body[data-context="snc"] .item.snc-nav .ico{width:64px;height:64px;border-radius:20px}body[data-context="snc"] .item.snc-nav .ico img{border-radius:18px}body[data-context="snc"] .item.snc-nav strong{font-size:15px}body[data-context="snc"] .item.snc-nav small{font-size:11px}body[data-context="snc"] .snc-title .section-glyph{width:65px;height:65px}}
+
+/* v0.5.10 — SNC: gris perla en TODOS los niveles, no solo el menú. */
+body[data-context="snc"]{
+  --snc-pearl:#f0f0f1;--snc-edge:#d6d7da;--snc-ink:#314653;
+}
+body[data-context="snc"] .section-head:not(.snc-title) .section-glyph,
+body[data-context="snc"] .section-glyph{background:linear-gradient(145deg,#fff,#eeeeef);border:1px solid #fff;box-shadow:inset 0 2px 2px white,0 5px 12px #51576220}
+body[data-context="snc"] .snc-copy,
+body[data-context="snc"] .snc-figure-panel,
+body[data-context="snc"] .panel,
+body[data-context="snc"] .pdf-container{
+  background:linear-gradient(150deg,#ffffff,#f0f0f1);border:1px solid var(--snc-edge);
+  border-radius:23px;box-shadow:inset 0 2px 2px #fff,0 5px 14px #4c536016;
+}
+body[data-context="snc"] .snc-figure-panel{padding:9px}
+body[data-context="snc"] .snc-copy h3{color:#263f4c}
+body[data-context="snc"] .snc-copy .highlight,
+body[data-context="snc"] .pill{background:#e8e8eb;color:#45535f}
+body[data-context="snc"] .contact-card{
+  background:linear-gradient(150deg,#fff,#e9e9ec);border:1px solid #d5d6d9;
+  box-shadow:inset 0 2px 2px #fff,0 5px 14px #4d54601b;
+}
+body[data-context="snc"] .contact-symbol{
+  color:#53616e;background:linear-gradient(145deg,#fff,#e1e2e5);
+  border:1px solid #fff;box-shadow:inset 0 2px 2px #fff,0 3px 7px #535c6625;
+}
+body[data-context="snc"] .contact-main strong{color:#263f4c}
+body[data-context="snc"] .contact-number{color:#364e61}
+body[data-context="snc"] .document-toolbar{
+  background:#f7f7f8f5;border-bottom-color:#d6d7da;
+  box-shadow:0 4px 12px #4a526016;
+}
+body[data-context="snc"] .document-toolbar .document-back{
+  background:linear-gradient(145deg,#fff,#e8e8eb);color:#384c5b;
+  border:1px solid #d0d1d5;box-shadow:inset 0 1px 0 #fff,0 3px 8px #4a526020;
+}
+body[data-context="snc"] .document-toolbar .document-title{color:#626d78}
+body[data-context="snc"] .poster-container{
+  background:#eeeeef;border:1px solid #d4d5d8;
+  box-shadow:0 5px 18px #535a6415;
+}
+body[data-context="snc"] .action{
+  background:linear-gradient(150deg,#626c7a,#414d5b);color:white;
+  border:1px solid #767d88;box-shadow:inset 0 2px 2px #ffffff42,0 5px 10px #49505d24;
+}
+body[data-context="snc"] .back{color:#4d5a69}
+body[data-context="snc"] .document-help,
+body[data-context="snc"] .doc-note{color:#66727d}
+body[data-context="snc"] nav button:first-child{color:#54616f}
 </style></head><body><header><div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 5h8v20h-8zM22 25v7M15 12h-5v13a15 15 0 0 0 30 0v-5H29M11 40h30M24 40v-5M15 29h15"/></svg><div><h1>MICROGUÍA</h1><p>Manual de toma de muestras microbiológicas</p></div></div></header><main id="app"></main><nav aria-label="Navegación"><button onclick="go('home')" id="navhome"></button><button onclick="go('samples')" id="navsamples"></button><button onclick="go('contacts')" id="navcontacts"></button></nav><script>
 const paths={drop:'M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z',wind:'M3 8h12a3 3 0 1 0-3-3M3 12h17a3 3 0 1 1-3 3M3 16h9',flask:'M9 3h6M10 3v8l-6 9h16l-6-9V3M7 16h10',brain:'M12 5c-3-5-9 0-7 4-4 3-2 8 1 9 0 4 6 4 6 0V5Zm0 0c3-5 9 0 7 4 4 3 2 8-1 9 0 4-6 4-6 0',gut:'M8 3v5a3 3 0 0 0 6 0V5a3 3 0 0 1 6 0v11a5 5 0 0 1-10 0v-2a3 3 0 0 0-6 0v7',band:'M4 16 16 4a4 4 0 0 1 5 5L9 21a4 4 0 0 1-5-5Zm5-5 5 5m-3-7 5 5',bone:'M8 8 16 16M8 8C3 10 1 4 5 4c0-5 7-3 5 2l8 8c5-2 7 5 2 5 0 4-6 2-4-3',shield:'M12 3 3 6v6c0 5 9 9 9 9s9-4 9-9V6Zm0 5v8m-4-4h8',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm10-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6',more:'M4 6h16M4 12h16M4 18h16',home:'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',phone:'M4 3h5l2 5-3 2c2 4 3 5 7 7l2-3 5 2v5C11 23 1 13 4 3Z',play:'M5 3v18l15-9Z',file:'M5 3h10l4 4v14H5Zm9 0v5h5M8 12h8M8 16h8',warn:'M12 3 2 21h20Zm0 6v5m0 3v1',truck:'M2 5h12v13H2Zm12 5h5l3 4v4h-8M6 18v3m12-3v3',list:'M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1'};
 paths['arrow-left']='M19 12H5m7-7-7 7 7 7';
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]||paths.file}"/></svg>`;
 const medicalIcon=k=>k==='bottles'?`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#8ab5c2"/></linearGradient><linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3a5a1"/><stop offset="1" stop-color="#ab4e59"/></linearGradient></defs><rect x="11" y="10" width="17" height="8" rx="3" fill="#3688cf" stroke="#27618c"/><rect x="36" y="10" width="17" height="8" rx="3" fill="#e6a349" stroke="#ac6f20"/><rect x="11" y="17" width="17" height="38" rx="6" fill="url(#gB)" stroke="#4e8290"/><rect x="36" y="17" width="17" height="38" rx="6" fill="url(#gB)" stroke="#4e8290"/><path d="M13 40Q20 36 26 40V48Q20 51 13 48Z M38 40Q45 36 51 40V48Q45 51 38 48Z" fill="url(#gR)"/><path d="M15 22v13M40 22v13" stroke="#fff" stroke-width="3" opacity=".8" stroke-linecap="round"/></svg>`:k==='catheter'?`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4ffff"/><stop offset="1" stop-color="#7fb8ce"/></linearGradient></defs><path d="M11 46 C23 44 29 28 43 23" stroke="#6aa6c7" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M11 46 C23 44 29 28 43 23" stroke="url(#gC)" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="35" y="14" width="17" height="16" rx="4" transform="rotate(40 43 22)" fill="#318ab0" stroke="#0d617f" stroke-width="2"/><rect x="43" y="14" width="9" height="15" rx="3" transform="rotate(40 47 21)" fill="#d5f3f5" stroke="#2d8fa7"/><path d="M10 46 4 53" stroke="#3d738c" stroke-width="5" stroke-linecap="round"/></svg>`:'';
+const sncIcons={'brain':'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="glass3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8d0df"/></linearGradient></defs><path d="M31 18C21 9 10 15 11 25c-8 7-5 18 2 19-1 9 10 11 15 5V18Z" fill="#f7b7b7" stroke="#bd858a" stroke-width="1.7"/><path d="M33 18c9-9 20-3 19 7 8 7 5 18-2 19 1 9-10 11-15 5V18Z" fill="#f7b7b7" stroke="#bd858a" stroke-width="1.7"/><path d="M26 18c-4 4-2 8-7 10m7 4c-9 0-5 7-10 8m25-21c4 3 2 8 7 10m-9 3c8 2 5 8 10 8M32 17v34" stroke="#d88e98" stroke-width="2" fill="none" stroke-linecap="round"/></svg>','tube':'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="glass3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8d0df"/></linearGradient></defs><rect x="13" y="12" width="17" height="42" rx="6" fill="url(#glass3d)" stroke="#6689a1" stroke-width="1.7"/><rect x="34" y="12" width="17" height="42" rx="6" fill="url(#glass3d)" stroke="#6689a1" stroke-width="1.7"/><rect x="12" y="9" width="19" height="8" rx="3" fill="#588ec2"/><rect x="33" y="9" width="19" height="8" rx="3" fill="#e3a15e"/><path d="M16 43q6-5 11 0v7q-6 3-11 0zM37 43q6-5 11 0v7q-6 3-11 0z" fill="#8db9dc"/><path d="M18 22v17m21-17v17" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>','syringe':'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="glass3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8d0df"/></linearGradient></defs><path d="M14 48 43 19" stroke="#83a9bf" stroke-width="6" stroke-linecap="round"/><path d="M10 52 15 47" stroke="#708ba7" stroke-width="2"/><rect x="37" y="9" width="11" height="26" rx="3" fill="url(#glass3d)" stroke="#527c9c" stroke-width="2" transform="rotate(45 42 21)"/><path d="m45 8 12 12M48 5 60 17" stroke="#4f8eae" stroke-width="3" stroke-linecap="round"/><path d="M19 44 12 51" stroke="#274858" stroke-width="2"/></svg>','external':'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="glass3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8d0df"/></linearGradient></defs><path d="M13 18c12-12 20 4 25 3s15-12 13 8" stroke="#7aa9c9" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M13 18c12-12 20 4 25 3s15-12 13 8" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="38" cy="22" r="8" fill="url(#glass3d)" stroke="#4c8aa9" stroke-width="2"/><path d="M38 14v16m-8-8h16" stroke="#317da0" stroke-width="2"/><path d="M51 29v23" stroke="#7aa9c9" stroke-width="6" stroke-linecap="round"/><rect x="44" y="49" width="14" height="10" rx="3" fill="#d9e7f2" stroke="#739ab7"/></svg>','internal':'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="glass3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8d0df"/></linearGradient></defs><path d="M11 18c13-12 19-8 29 2" stroke="#b2bdcc" stroke-width="5" fill="none"/><path d="M40 23c-2 18 9 20 4 32" stroke="#9dbacf" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="40" cy="22" r="12" fill="url(#glass3d)" stroke="#608ba4" stroke-width="2"/><circle cx="40" cy="22" r="5" fill="#bdd6e6"/><path d="M15 14c-3 12 6 18 14 18" fill="none" stroke="#c5acb6" stroke-width="3"/></svg>','file':'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="glass3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8d0df"/></linearGradient></defs><path d="M17 7h22l10 11v38H17z" fill="url(#glass3d)" stroke="#7990ab" stroke-width="2"/><path d="M39 7v12h10" fill="none" stroke="#7990ab" stroke-width="2"/><path d="M24 28h19m-19 7h19m-19 7h14" stroke="#7196ad" stroke-width="3" stroke-linecap="round"/></svg>','transport':'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="glass3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8d0df"/></linearGradient></defs><rect x="8" y="15" width="48" height="34" rx="16" fill="url(#glass3d)" stroke="#6789a3" stroke-width="2"/><rect x="4" y="13" width="11" height="39" rx="4" fill="#e0aa63"/><rect x="49" y="13" width="11" height="39" rx="4" fill="#e0aa63"/><rect x="24" y="23" width="16" height="20" rx="5" fill="#dfeef5" stroke="#5d99b3"/><rect x="24" y="19" width="16" height="7" rx="3" fill="#5a90bf"/><path d="M27 33h10" stroke="#ba8c9c" stroke-width="5"/></svg>','phone':'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="glass3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8d0df"/></linearGradient></defs><path d="M17 9c-9 0-8 14 3 28s27 24 33 16l-10-11-8 5-18-19 6-7z" fill="url(#glass3d)" stroke="#668aa6" stroke-width="2.4"/><path d="M38 8c9 0 18 9 18 18m-18-9c5 0 9 4 9 9" stroke="#8baace" stroke-width="3" fill="none" stroke-linecap="round"/></svg>','warning':'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="glass3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8d0df"/></linearGradient></defs><circle cx="32" cy="32" r="24" fill="#f5cbcc" stroke="#d06f77" stroke-width="2"/><path d="M24 24 40 40m0-16L24 40" stroke="#c64255" stroke-width="8" stroke-linecap="round"/></svg>','serology':'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="glass3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8d0df"/></linearGradient></defs><path d="M16 9h12v8l-2 3v30a8 8 0 0 1-16 0V20l-2-3V9z" transform="translate(10 0)" fill="url(#glass3d)" stroke="#7294aa" stroke-width="2"/><path d="M22 37h16v13a7 7 0 0 1-16 0z" fill="#d899a5"/><rect x="15" y="6" width="22" height="8" rx="3" fill="#aa7892"/></svg>','obtencion':'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="glass3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8d0df"/></linearGradient></defs><circle cx="28" cy="22" r="14" fill="#e5c7be" stroke="#bda9ab"/><path d="M18 35q-8 11 1 21h24q9-10-1-21" fill="#e4c4be" stroke="#bda9ab"/><path d="M44 21l12 12m-5-7 6-6" stroke="#5d8eae" stroke-width="5" stroke-linecap="round"/></svg>'};
+const sncMedicalIcon=(k)=>sncIcons[k]||sncIcons.brain;
+const sncImageFor={file:1,obtencion:2,serology:3,transport:4,warning:5,phone:6,syringe:2,external:1,internal:1};
+const sncItem=(id,k,title,desc,red=false)=>`<button class="item visual-icon snc-nav" onclick="go('${id}')"><span class="ico">${(k==='external'||k==='internal')?sncMedicalIcon(k):`<img src="assets/snc-menu-${sncImageFor[k]||1}.webp" alt="" decoding="async">`}</span><span><strong>${title}</strong><small>${desc}</small></span><span aria-hidden="true">›</span></button>`;
+const sncHeading=(text)=>`<div class="section-head snc-title"><div class="section-glyph"><img src="assets/sindrome-4.png" alt=""></div><div><h2>${text}</h2></div></div>`;
 const groups=[['Bacteriemias y sepsis','drop'],['Infecciones respiratorias','wind'],['Infecciones urinarias','flask'],['Infecciones del SNC','brain'],['Infecciones gastrointestinales','gut'],['Piel y tejidos blandos','band'],['Infecciones osteoarticulares','bone'],['Infecciones genitales','shield'],['Infecciones oculares','eye'],['Otras infecciones','more']];
 const app=document.querySelector('#app');
 const notice='<div class="notice"><b>MICROGUÍA · Demo en revisión.</b> Documentos docentes aportados pendientes de validación institucional y clínica para su uso asistencial.</div>';
@@ -71,17 +150,44 @@ const documents={
  'no-hacer':{title:'QUÉ NO HACER',path:'media/no-hacer.pdf',preview:'media/preview/no-hacer.webp'},
  transport:{title:'Transporte y conservación',path:'media/transport.pdf',preview:'media/preview/transport.webp'},
  'cat-procedimiento':{title:'Catéter intravascular · Procedimiento',path:'media/cateter-procedimiento.pdf',preview:'media/preview/cateter-procedimiento.webp',parent:'cateteres',group:'Catéteres intravasculares'},
- 'cat-no-hacer':{title:'Catéteres · QUÉ NO HACER',path:'media/cateter-no-hacer.pdf',preview:'media/preview/cateter-no-hacer.webp',parent:'cateteres',group:'Catéteres intravasculares'}
+ 'cat-no-hacer':{title:'Catéteres · QUÉ NO HACER',path:'media/cateter-no-hacer.pdf',preview:'media/preview/cateter-no-hacer.webp',parent:'cateteres',group:'Catéteres intravasculares'},
+ 'snc-lcr':{title:'LCR · Normas de recogida',path:'media/snc-lcr.pdf',preview:'media/preview/snc-lcr.webp',parent:'snc',group:'Infecciones del SNC'}
 };
 function go(id){if(location.hash.slice(1)===id){render();return}location.hash=id}
 function render(){
  let id=location.hash.slice(1)||'home';
- document.body.dataset.context=(id==='contacts'||id==='cat-contacts'||id==='samples')?'neutral':((id==='no-hacer'||id==='cat-no-hacer')?'warning':'bacteriemias');
+ document.body.dataset.context=(id==='contacts'||id==='cat-contacts'||id==='samples')?'neutral':((id==='no-hacer'||id==='cat-no-hacer')?'warning':(id.startsWith('snc')?'snc':'bacteriemias'));
  let html='';
  if(id==='home'){
-  html=notice+'<input id="search" type="search" placeholder="Buscar síndrome o muestra…" aria-label="Buscar síndrome o muestra"><h2>Síndromes infecciosos</h2><div class="grid" id="tiles">'+groups.map((g,i)=>`<button class="tile" data-search="${g[0]} ${i===0?'hemocultivos catéteres adultos pediatría sangre':''}" onclick="go('${i===0?'bacteriemias':'pending-'+i}')"><span class="ico"><img src="assets/sindrome-${i+1}.png" alt="" loading="lazy"></span><strong>${g[0]}</strong><span class="muted">${i===0?'Hemocultivos y catéteres':'En desarrollo'}</span></button>`).join('')+'</div><p id="empty" hidden>No se encontraron resultados.</p>';
+  html=notice+'<input id="search" type="search" placeholder="Buscar síndrome o muestra…" aria-label="Buscar síndrome o muestra"><h2>Síndromes infecciosos</h2><div class="grid" id="tiles">'+groups.map((g,i)=>`<button class="tile" data-search="${g[0]} ${i===0?'hemocultivos catéteres adultos pediatría sangre':i===3?'lcr punción lumbar derivaciones externas internas sistema nervioso central':''}" onclick="go('${i===0?'bacteriemias':i===3?'snc':'pending-'+i}')"><span class="ico"><img src="assets/sindrome-${i+1}.png" alt="" loading="lazy"></span><strong>${g[0]}</strong><span class="muted">${i===0?'Hemocultivos y catéteres':i===3?'Obtención de LCR':'En desarrollo'}</span></button>`).join('')+'</div><p id="empty" hidden>No se encontraron resultados.</p>';
  }else if(id==='samples'||id==='bacteriemias'){
   html=back('home','Inicio')+sectionHead('bottles',id==='samples'?'Índice de muestras':'Bacteriemias y sepsis')+item('hemo','bottles','Hemocultivos','Procedimientos, material, vídeo y contactos',false,true)+item('cateteres','catheter','Catéteres intravasculares','Procedimiento, QUÉ NO HACER y contactos',false,true);
+ }else if(id==='snc'){
+  html=back('home','Inicio')+sncHeading('Infecciones del SNC')+notice
+   +sncItem('snc-lcr','file','LCR: asepsia y volúmenes','Ficha clínica en PDF · Serología y obtención')
+   +sncItem('snc-obtencion','obtencion','Obtención de las muestras','Punción lumbar y derivaciones')
+   +sncItem('snc-serologia','serology','Serología','Cuándo extraer también suero')
+   +sncItem('snc-transport','transport','Transporte y conservación','Envío inmediato · Tubos 290 y 538')
+   +sncItem('snc-nohacer','warning','QUÉ NO HACER','Evitar muestras de bolsa o retiradas rutinarias',true)
+   +sncItem('snc-contacts','phone','Contactos de Microbiología','Teléfonos y horarios');
+ }else if(id==='snc-obtencion'){
+  html=back('snc','Infecciones del SNC')+sncHeading('Obtención de las muestras')
+   +sncItem('snc-lumbar','syringe','Punción lumbar','Hemocultivos, asepsia y tubos de LCR')
+   +sncItem('snc-externa','external','Derivaciones externas','Catéter ventricular o lumbar')
+   +sncItem('snc-interna','internal','Derivaciones internas','Reservorio, válvula y catéter externalizado')
+   +`<div class="snc-copy"><h3>Si se retira una derivación</h3><p>Si existe sospecha de infección, enviar sus componentes para cultivo: catéter, reservorio, válvulas…</p></div>`;
+ }else if(id==='snc-lumbar'){
+  html=back('snc-obtencion','Obtención de las muestras')+sncHeading('Punción lumbar')+`<div class="snc-copy"><h3>Obtención de LCR</h3><ul><li>Recoger también <b>hemocultivos</b>.</li><li>Asepsia de la piel con <b>clorhexidina al 2 %</b>. Dejar actuar al menos <b>1 minuto</b>, siguiendo el procedimiento establecido.</li><li>Recoger en <b>tubos estériles de rosca</b>.</li><li><b>Primer tubo:</b> Microbiología (cultivo). <b>Segundo tubo:</b> bioquímica y análisis celular.</li></ul></div>`+`<div class="snc-figure-panel"><img class="snc-figure" src="media/preview/snc-lumbar.webp" alt="Esquema 3D de punción lumbar en L3–L4" /></div>`;
+ }else if(id==='snc-externa'){
+  html=back('snc-obtencion','Obtención de las muestras')+sncHeading('Derivaciones externas')+`<div class="snc-copy"><p>Obtener la muestra a través del <b>catéter ventricular o lumbar</b>, aplicando antiséptico en la conexión.</p><p><strong>No recoger muestras de la bolsa colectora.</strong></p></div><div class="snc-figure-panel"><img class="snc-figure" src="media/preview/snc-externa.webp" alt="Esquema 3D de derivación ventricular externa" /></div>`;
+ }else if(id==='snc-interna'){
+  html=back('snc-obtencion','Obtención de las muestras')+sncHeading('Derivaciones internas')+`<div class="snc-copy"><p>Punción del <b>reservorio o válvula</b>, o toma del catéter distal externalizado si existe. Aplicar antiséptico antes de la punción.</p><p>Si hay un <b>catéter distal externalizado</b>, solo ante sospecha de infección del extremo distal, se puede recoger muestra del catéter <b>a través del puerto de muestreo</b>, desechando el volumen muerto.</p><p><strong>No obtener la muestra de la bolsa colectora.</strong></p></div><div class="snc-figure-panel"><img class="snc-figure" src="media/preview/snc-interna.webp" alt="Esquema 3D de derivación interna" /></div>`;
+ }else if(id==='snc-serologia'){
+  html=back('snc','Infecciones del SNC')+sncHeading('Serología')+`<div class="snc-copy"><h3>Realizar también extracción de suero si:</h3><ul><li>Se solicita un <b>estudio serológico en LCR</b>; pedir las <b>mismas técnicas en suero</b>.</li><li>Se sospecha <b>meningoencefalitis vírica</b> por virus exantemáticos o del grupo herpes y el cuadro <b>no es agudo</b>.</li></ul></div>`;
+ }else if(id==='snc-transport'){
+  html=back('snc','Infecciones del SNC')+sncHeading('Transporte y conservación')+`<div class="snc-copy"><h3>1 · Envío inmediato</h3><p>Enviar inmediatamente el LCR al Servicio de Microbiología.</p></div><div class="snc-copy"><h3>2 · Tubos neumáticos</h3><p>Números <span class="highlight">290 y 538</span>.</p></div><div class="snc-copy"><h3>3 · Si hay demora</h3><p>Si el envío no puede ser inmediato, conservar a <b>temperatura ambiente</b>.</p></div>`;
+ }else if(id==='snc-nohacer'){
+  html=back('snc','Infecciones del SNC')+sncHeading('QUÉ NO HACER')+`<div class="snc-copy"><h3>✕ No enviar de rutina</h3><p>No enviar sistemas de derivación retirados de rutina <b>sin sospecha de infección</b>.</p></div><div class="snc-copy"><h3>✕ No obtener LCR de la bolsa</h3><p>No recoger la muestra de la <b>bolsa colectora</b> en derivaciones externas ni en derivaciones internas con catéter distal externalizado.</p></div>`;
  }else if(id==='cateteres'){
   html=back('bacteriemias','Bacteriemias y sepsis')+sectionHead('catheter','Catéteres intravasculares')+notice+item('cat-procedimiento','file','Procedimiento de toma de muestra','Extracción de punta de catéter · PDF 3D')+item('cat-no-hacer','warn','QUÉ NO HACER','Dos errores que deben evitarse',true)+item('cat-contacts','phone','Contactos de Microbiología','Teléfonos y horarios');
  }else if(id==='hemo'){
@@ -90,13 +196,13 @@ function render(){
   let doc=documents[id];html=`<div class="document-toolbar"><button class="document-back" type="button" onclick="go('${doc.parent||'hemo'}')" aria-label="Volver a ${doc.group||'Hemocultivos'}">${icon('arrow-left')} Volver</button><span class="document-title">${doc.group||'Hemocultivos'} · ${doc.title}</span></div>`+`<h2>${doc.title}</h2>`+notice+`<div class="poster-container"><img class="document-preview" src="${doc.preview}" alt="Ficha visual: ${doc.title}" loading="eager" decoding="async"></div><div class="document-links"><a class="action" href="${doc.path}" target="_blank" rel="noopener">Abrir PDF original ↗</a><a class="action" href="${doc.path}" download>Descargar PDF ↓</a></div><p class="document-help">Vista adaptada al ancho de pantalla. Para ampliar al máximo o imprimir, abre el PDF original.</p>`;
  }else if(id==='video'){
   html=back('hemo','Hemocultivos')+'<h2>Vídeo del procedimiento</h2><div class="notice">Vídeo de demostración sin modificar. Su contenido clínico continúa pendiente de validación institucional.</div><p><video controls playsinline preload="metadata" src="media/video.mp4"></video></p><p class="muted">Archivo original conservado.</p>';
- }else if(id==='contacts'||id==='cat-contacts'){
+ }else if(id==='contacts'||id==='cat-contacts'||id==='snc-contacts'){
   const contact=(title,number,hours)=>`<div class="contact-card"><div class="contact-symbol">${icon('phone')}</div><div class="contact-main"><strong>${title}</strong><a class="contact-number" href="tel:${number}">${number}</a><small>${hours}</small></div></div>`;
-  html=back('hemo','Hemocultivos')+'<h2>Contactos de Microbiología</h2><div class="panel"><span class="pill">SECCIÓN HEMOCULTIVOS</span><p class="muted">Extensiones telefónicas facilitadas para la demo</p></div>'+contact('Sección Hemocultivos','441841','Lunes a viernes · 8:00–15:00')+contact('Guardia de residente','851841','24 horas · 7 días a la semana')+contact('Guardia de adjunto','854317','24 horas · 7 días a la semana')+'<p class="doc-note">Los números son extensiones. Para llamadas desde fuera de la red telefónica hospitalaria puede ser necesario utilizar la centralita.</p>';
+  html=back(id==='snc-contacts'?'snc':id==='cat-contacts'?'cateteres':'hemo',id==='snc-contacts'?'Infecciones del SNC':id==='cat-contacts'?'Catéteres intravasculares':'Hemocultivos')+'<h2>Contactos de Microbiología</h2><div class="panel"><span class="pill">'+(id==='snc-contacts'?'INFECCIONES DEL SNC':'SECCIÓN HEMOCULTIVOS')+'</span><p class="muted">Extensiones telefónicas facilitadas para la demo</p></div>'+contact('Sección Hemocultivos','441841','Lunes a viernes · 8:00–15:00')+contact('Guardia de residente','851841','24 horas · 7 días a la semana')+contact('Guardia de adjunto','854317','24 horas · 7 días a la semana')+'<p class="doc-note">Los números son extensiones. Para llamadas desde fuera de la red telefónica hospitalaria puede ser necesario utilizar la centralita.</p>';
  }else if(id.startsWith('pending-')&&groups[Number(id.split('-')[1])]){
   html=back('home','Inicio')+`<h2>${groups[Number(id.split('-')[1])][0]}</h2><div class="panel">Sección en desarrollo. Todavía no hay procedimientos disponibles.</div>`;
  }else{location.hash='home';return}
- app.innerHTML=html+'<div class="footer">MICROGUÍA · Prototipo v0.5.3<br>Servicio de Microbiología · Hospital Universitario La Paz<br>Uso de demostración · Contenidos pendientes de validación</div>';
+ app.innerHTML=html+'<div class="footer">MICROGUÍA · Prototipo v0.5.10<br>Servicio de Microbiología · Hospital Universitario La Paz<br>Uso de demostración · Contenidos pendientes de validación</div>';
  const search=document.querySelector('#search');if(search)search.addEventListener('input',()=>{let normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let n=0;document.querySelectorAll('.tile').forEach(t=>{let show=normal(t.dataset.search).includes(normal(search.value.trim()));t.hidden=!show;t.style.display=show?'':'none';if(show)n++});document.querySelector('#empty').hidden=n!==0});
  window.scrollTo(0,0);
 }
