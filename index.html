@@ -186,6 +186,7 @@ const respIcon=(kind)=>{
  const jar='<rect x="18" y="24" width="28" height="32" rx="8" fill="url(#respGlass)" stroke="#518eaa" stroke-width="1.6"/><path d="M21 45q11-3 22 0v5q-11 5-22 0z" fill="#e6c6a0" opacity=".95"/><rect x="16" y="18" width="32" height="10" rx="4" fill="url(#respBlue)" stroke="#3277a1" stroke-width="1.3"/><path d="M23 31v10" stroke="#fff" stroke-width="3" opacity=".8" stroke-linecap="round"/>';
  let art='';
  if(kind==='enjuague') art='<path d="M14 15h36l-4 39H18z" fill="url(#respGlass)" stroke="#4688aa" stroke-width="1.8"/><path d="M19 38q13-5 26 0l-2 12H21z" fill="#a9d8e9" opacity=".88"/><path d="M21 27q11-10 23 0" stroke="#539fc5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 18q-11-8-20 1" stroke="#7cbadd" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 14l-2 7 8-2" fill="#7cbadd"/><path d="M36 8c0 3-4 6-4 9a4 4 0 0 0 8 0c0-3-4-6-4-9Z" fill="url(#respBlue)" stroke="#458cae"/><path d="M23 32v8" stroke="#fff" stroke-width="3" opacity=".8" stroke-linecap="round"/>';
+ if(kind==='esputo') art='<rect x="16" y="22" width="32" height="34" rx="7" fill="url(#respGlass)" stroke="#518eaa" stroke-width="1.7"/><path d="M20 42q12-4 24 0v9q-12 5-24 0Z" fill="#d5b68f" stroke="#b79b7c" stroke-width=".7"/><rect x="14" y="15" width="36" height="12" rx="4" fill="url(#respBlue)" stroke="#3277a1" stroke-width="1.3"/><rect x="20" y="30" width="24" height="10" rx="3" fill="#f9fcff" stroke="#aac9d8"/><path d="M24 33h16m-16 3h12" stroke="#39738d" stroke-width="1.5"/><path d="M22 30v9" stroke="#fff" stroke-width="2" opacity=".8"/>';
  if(kind==='aspirado') art=jar+'<path d="M45 32q14-10 8-20" fill="none" stroke="#8fc3da" stroke-width="5" stroke-linecap="round"/><path d="M45 32q14-10 8-20" fill="none" stroke="#eefcff" stroke-width="2" stroke-linecap="round"/>';
  else if(kind==='procedimiento') art=jar+'<path d="M12 9c5 0 7 3 8 6s4 4 9 2" fill="none" stroke="#2e799e" stroke-width="5" stroke-linecap="round"/><path d="M13 9c5 0 7 3 8 6s4 4 9 2" fill="none" stroke="#b6ecfb" stroke-width="2" stroke-linecap="round"/><circle cx="48" cy="13" r="9" fill="url(#respBlue)" stroke="#2e7199"/><path d="M48 8v10m-5-5h10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>';
  else if(kind==='nohacer') art='<circle cx="32" cy="32" r="23" fill="url(#respRed)" stroke="#b02a3b" stroke-width="1.8"/><path d="M23 23 41 41M41 23 23 41" fill="none" stroke="white" stroke-width="8" stroke-linecap="round"/>';
@@ -213,7 +214,10 @@ const documents={
  'resp-aspirado-transporte':{title:'Aspirado nasofaríngeo · Transporte y conservación',path:'media/resp-aspirado-transporte.pdf',preview:'media/preview/resp-aspirado-transporte.webp',parent:'resp-aspirado',group:'Aspirado nasofaríngeo'},
  'resp-enjuague-procedimiento':{title:'Enjuague bucal para Pneumocystis · Procedimiento',path:'media/resp-enjuague-procedimiento.pdf',preview:'media/preview/resp-enjuague-procedimiento.webp',parent:'resp-enjuague',group:'Enjuague bucal para Pneumocystis'},
  'resp-enjuague-no-hacer':{title:'Enjuague bucal para Pneumocystis · QUÉ NO HACER',path:'media/resp-enjuague-no-hacer.pdf',preview:'media/preview/resp-enjuague-no-hacer.webp',parent:'resp-enjuague',group:'Enjuague bucal para Pneumocystis'},
- 'resp-enjuague-transporte':{title:'Enjuague bucal para Pneumocystis · Transporte y conservación',path:'media/resp-enjuague-transporte.pdf',preview:'media/preview/resp-enjuague-transporte.webp',parent:'resp-enjuague',group:'Enjuague bucal para Pneumocystis'}
+ 'resp-enjuague-transporte':{title:'Enjuague bucal para Pneumocystis · Transporte y conservación',path:'media/resp-enjuague-transporte.pdf',preview:'media/preview/resp-enjuague-transporte.webp',parent:'resp-enjuague',group:'Enjuague bucal para Pneumocystis'},
+ 'resp-esputo-procedimiento':{title:'Esputo · Procedimiento',path:'media/resp-esputo-procedimiento.pdf',preview:'media/preview/resp-esputo-procedimiento.webp',parent:'resp-esputo',group:'Esputo'},
+ 'resp-esputo-no-hacer':{title:'Esputo · QUÉ NO HACER',path:'media/resp-esputo-no-hacer.pdf',preview:'media/preview/resp-esputo-no-hacer.webp',parent:'resp-esputo',group:'Esputo'},
+ 'resp-esputo-transporte':{title:'Esputo · Transporte y conservación',path:'media/resp-esputo-transporte.pdf',preview:'media/preview/resp-esputo-transporte.webp',parent:'resp-esputo',group:'Esputo'}
 };
 function go(id){if(location.hash.slice(1)===id){render();return}location.hash=id}
 function render(){
@@ -221,13 +225,14 @@ function render(){
  document.body.dataset.context=(id==='contacts'||id==='cat-contacts'||id==='samples')?'neutral':((id==='no-hacer'||id==='cat-no-hacer')?'warning':(id.startsWith('snc')?'snc':(id.startsWith('resp-')||id==='resp')?'resp':'bacteriemias'));
  let html='';
  if(id==='home'){
-  html=notice+'<input id="search" type="search" placeholder="Buscar síndrome o muestra…" aria-label="Buscar síndrome o muestra"><h2>Síndromes infecciosos</h2><div class="grid" id="tiles">'+groups.map((g,i)=>`<button class="tile" data-search="${g[0]} ${i===0?'hemocultivos catéteres adultos pediatría sangre':i===3?'lcr punción lumbar derivaciones externas internas sistema nervioso central':i===1?'respiratorias aspirado nasofaríngeo enjuague bucal pneumocystis':''}" onclick="go('${i===0?'bacteriemias':i===1?'resp':i===3?'snc':'pending-'+i}')"><span class="ico"><img src="assets/sindrome-${i+1}.png" alt="" loading="lazy"></span><strong>${g[0]}</strong><span class="muted">${i===0?'Hemocultivos y catéteres':i===1?'Aspirado y enjuague bucal':i===3?'Obtención de LCR':'En desarrollo'}</span></button>`).join('')+'</div><p id="empty" hidden>No se encontraron resultados.</p>';
+  html=notice+'<input id="search" type="search" placeholder="Buscar síndrome o muestra…" aria-label="Buscar síndrome o muestra"><h2>Síndromes infecciosos</h2><div class="grid" id="tiles">'+groups.map((g,i)=>`<button class="tile" data-search="${g[0]} ${i===0?'hemocultivos catéteres adultos pediatría sangre':i===3?'lcr punción lumbar derivaciones externas internas sistema nervioso central':i===1?'respiratorias aspirado nasofaríngeo enjuague bucal pneumocystis esputo expectoración micobacterias':''}" onclick="go('${i===0?'bacteriemias':i===1?'resp':i===3?'snc':'pending-'+i}')"><span class="ico"><img src="assets/sindrome-${i+1}.png" alt="" loading="lazy"></span><strong>${g[0]}</strong><span class="muted">${i===0?'Hemocultivos y catéteres':i===1?'Aspirado, enjuague y esputo':i===3?'Obtención de LCR':'En desarrollo'}</span></button>`).join('')+'</div><p id="empty" hidden>No se encontraron resultados.</p>';
  }else if(id==='samples'||id==='bacteriemias'){
   html=back('home','Inicio')+sectionHead('bottles',id==='samples'?'Índice de muestras':'Bacteriemias y sepsis')+item('hemo','bottles','Hemocultivos','Procedimientos, material, vídeo y contactos',false,true)+item('cateteres','catheter','Catéteres intravasculares','Procedimiento, QUÉ NO HACER y contactos',false,true);
  }else if(id==='resp'){
   html=back('home','Inicio')+respHeading('Infecciones respiratorias')+notice
    +respItem('resp-aspirado','Aspirado nasofaríngeo','Procedimiento, QUÉ NO HACER y transporte','aspirado')
-   +respItem('resp-enjuague','Enjuague bucal para Pneumocystis','Procedimiento, QUÉ NO HACER y transporte','enjuague');
+   +respItem('resp-enjuague','Enjuague bucal para Pneumocystis','Procedimiento, QUÉ NO HACER y transporte','enjuague')
+   +respItem('resp-esputo','Esputo','Procedimiento, QUÉ NO HACER y transporte','esputo');
  }else if(id==='resp-aspirado'){
   html=back('resp','Infecciones respiratorias')+respHeading('Aspirado nasofaríngeo')+notice
    +respItem('resp-aspirado-procedimiento','Procedimiento','Seis pasos ilustrados · Volumen orientativo 1–3 mL','procedimiento')
@@ -238,6 +243,11 @@ function render(){
    +respItem('resp-enjuague-procedimiento','Procedimiento','Preparación, suero estéril, enjuague y recogida','procedimiento')
    +respItem('resp-enjuague-no-hacer','QUÉ NO HACER','Cinco errores que deben evitarse','nohacer',true)
    +respItem('resp-enjuague-transporte','Transporte y conservación','Envío inmediato · 2–8 °C si hay demora · Tubos 190, 290 y 390','transporte');
+ }else if(id==='resp-esputo'){
+  html=back('resp','Infecciones respiratorias')+respHeading('Esputo')+notice
+   +respItem('resp-esputo-procedimiento','Procedimiento','Enjuague, expectoración y recogida · Micobacterias','procedimiento')
+   +respItem('resp-esputo-no-hacer','QUÉ NO HACER','Cinco errores de recogida que deben evitarse','nohacer',true)
+   +respItem('resp-esputo-transporte','Transporte y conservación','Envío preferente < 2 h · 2–8 °C si hay demora · Tubos 190, 290 y 390','transporte');
  }else if(id==='snc'){
   html=back('home','Inicio')+sncHeading('Infecciones del SNC')+notice
    +sncItem('snc-lcr','file','LCR: asepsia y volúmenes','Ficha clínica en PDF · Serología y obtención')
@@ -278,7 +288,7 @@ function render(){
  }else if(id.startsWith('pending-')&&groups[Number(id.split('-')[1])]){
   html=back('home','Inicio')+`<h2>${groups[Number(id.split('-')[1])][0]}</h2><div class="panel">Sección en desarrollo. Todavía no hay procedimientos disponibles.</div>`;
  }else{location.hash='home';return}
- app.innerHTML=html+'<div class="footer">MICROGUÍA · Prototipo v0.5.15<br>Servicio de Microbiología · Hospital Universitario La Paz<br>Uso de demostración · Contenidos pendientes de validación</div>';
+ app.innerHTML=html+'<div class="footer">MICROGUÍA · Prototipo v0.5.16<br>Servicio de Microbiología · Hospital Universitario La Paz<br>Uso de demostración · Contenidos pendientes de validación</div>';
  const search=document.querySelector('#search');if(search)search.addEventListener('input',()=>{let normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let n=0;document.querySelectorAll('.tile').forEach(t=>{let show=normal(t.dataset.search).includes(normal(search.value.trim()));t.hidden=!show;t.style.display=show?'':'none';if(show)n++});document.querySelector('#empty').hidden=n!==0});
  window.scrollTo(0,0);
 }
