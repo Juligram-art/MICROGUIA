@@ -147,6 +147,28 @@ body[data-context="snc"] .snc-warning-card h3{color:#a51e37;font-size:19px;line-
 body[data-context="snc"] .snc-warning-card p{color:#56313a;font-size:15px;line-height:1.55}
 body[data-context="snc"] .snc-warning-card b{color:#a51e37}
 @media(max-width:390px){body[data-context="snc"] .snc-copy.snc-warning-card{padding:15px 13px}}
+
+/* v0.5.12 · Respiratorio: tarjetas 3D azul pastel, sin afectar a SNC ni bacteriemias */
+body[data-context="resp"]{--section-tint:#dcecfb;--section-hi:#f8fcff;--section-edge:#b5d4ec;--section-icon:#447aab;--section-shadow:#4b81ae25}
+body[data-context="resp"] .resp-title .section-glyph{width:80px;height:80px;border-radius:25px;background:linear-gradient(155deg,#fff,#eaf5ff);border:1px solid #fff;box-shadow:inset 0 2px 3px #fff,0 5px 12px #42749826;overflow:hidden;padding:5px}
+body[data-context="resp"] .resp-title .section-glyph img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #385d7a24)}
+body[data-context="resp"] .item.resp-nav{background:linear-gradient(155deg,#fbfdff 0%,#e0efff 100%);border:1px solid #b9d8ee;box-shadow:inset 0 2px 2px #fff,0 3px 0 #7da8cf25,0 8px 17px #3e739e1b;min-height:110px;border-radius:24px;padding:13px 17px}
+body[data-context="resp"] .item.resp-nav .ico{width:75px;height:75px;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#fff,#e9f4fe);border:1px solid #fff;box-shadow:inset 0 2px 3px white,0 4px 9px #53748c25;padding:2px}
+body[data-context="resp"] .item.resp-nav .ico img{display:block;width:100%;height:100%;object-fit:cover;border-radius:17px}
+body[data-context="resp"] .item.resp-nav .ico svg{display:block;width:59px;height:59px;max-width:100%;max-height:100%;filter:none}
+body[data-context="resp"] .item.resp-warning .ico svg{width:59px;height:59px}
+body[data-context="resp"] .item.resp-nav strong{color:#143e59;font-size:18px}
+body[data-context="resp"] .item.resp-nav small{color:#54718a;font-size:13px}
+body[data-context="resp"] .item.resp-nav>span:last-child{color:#6b91ab}
+body[data-context="resp"] .item.resp-warning{background:linear-gradient(150deg,#fffafa,#ffe9ed);border-color:#f1beca;box-shadow:inset 0 2px 2px #fff,0 3px 0 #cb8a9b24,0 8px 16px #a95f7520}
+body[data-context="resp"] .item.resp-warning strong{color:#ab2f48}
+body[data-context="resp"] .item.resp-warning .ico{border-color:#ffedf1;background:#fff3f4}
+body[data-context="resp"] .document-toolbar{background:#f0f7fdf5;border-bottom-color:#c9e2f5}
+body[data-context="resp"] .document-toolbar .document-back{background:linear-gradient(145deg,#fff,#deefff);border-color:#b8d5eb;color:#315b7e}
+body[data-context="resp"] .poster-container{background:#e8f4ff;border-color:#b5d7ee;box-shadow:0 6px 16px #3873a126}
+body[data-context="resp"] .action{background:linear-gradient(150deg,#62a5d9,#246f9b);box-shadow:inset 0 2px 2px #fff5,0 5px 10px #32658a24}
+body[data-context="resp"] .back{color:#3f739b}
+@media(max-width:390px){body[data-context="resp"] .item.resp-nav{min-height:94px;padding:11px;gap:12px}body[data-context="resp"] .item.resp-nav .ico{width:62px;height:62px}body[data-context="resp"] .item.resp-nav strong{font-size:15px}body[data-context="resp"] .item.resp-nav small{font-size:11px}body[data-context="resp"] .resp-title .section-glyph{width:64px;height:64px}}
 </style></head><body><header><div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 5h8v20h-8zM22 25v7M15 12h-5v13a15 15 0 0 0 30 0v-5H29M11 40h30M24 40v-5M15 29h15"/></svg><div><h1>MICROGUÍA</h1><p>Manual de toma de muestras microbiológicas</p></div></div></header><main id="app"></main><nav aria-label="Navegación"><button onclick="go('home')" id="navhome"></button><button onclick="go('samples')" id="navsamples"></button><button onclick="go('contacts')" id="navcontacts"></button></nav><script>
 const paths={drop:'M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z',wind:'M3 8h12a3 3 0 1 0-3-3M3 12h17a3 3 0 1 1-3 3M3 16h9',flask:'M9 3h6M10 3v8l-6 9h16l-6-9V3M7 16h10',brain:'M12 5c-3-5-9 0-7 4-4 3-2 8 1 9 0 4 6 4 6 0V5Zm0 0c3-5 9 0 7 4 4 3 2 8-1 9 0 4-6 4-6 0',gut:'M8 3v5a3 3 0 0 0 6 0V5a3 3 0 0 1 6 0v11a5 5 0 0 1-10 0v-2a3 3 0 0 0-6 0v7',band:'M4 16 16 4a4 4 0 0 1 5 5L9 21a4 4 0 0 1-5-5Zm5-5 5 5m-3-7 5 5',bone:'M8 8 16 16M8 8C3 10 1 4 5 4c0-5 7-3 5 2l8 8c5-2 7 5 2 5 0 4-6 2-4-3',shield:'M12 3 3 6v6c0 5 9 9 9 9s9-4 9-9V6Zm0 5v8m-4-4h8',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm10-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6',more:'M4 6h16M4 12h16M4 18h16',home:'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',phone:'M4 3h5l2 5-3 2c2 4 3 5 7 7l2-3 5 2v5C11 23 1 13 4 3Z',play:'M5 3v18l15-9Z',file:'M5 3h10l4 4v14H5Zm9 0v5h5M8 12h8M8 16h8',warn:'M12 3 2 21h20Zm0 6v5m0 3v1',truck:'M2 5h12v13H2Zm12 5h5l3 4v4h-8M6 18v3m12-3v3',list:'M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1'};
 paths['arrow-left']='M19 12H5m7-7-7 7 7 7';
@@ -157,6 +179,19 @@ const sncMedicalIcon=(k)=>sncIcons[k]||sncIcons.brain;
 const sncImageFor={file:1,obtencion:2,serology:3,transport:4,warning:5,phone:6,syringe:2,external:1,internal:1};
 const sncItem=(id,k,title,desc,red=false)=>`<button class="item visual-icon snc-nav ${red?'snc-warning-link':''}" onclick="go('${id}')"><span class="ico">${(k==='external'||k==='internal')?sncMedicalIcon(k):`<img src="assets/snc-menu-${sncImageFor[k]||1}.webp" alt="" decoding="async">`}</span><span><strong>${title}</strong><small>${desc}</small></span><span aria-hidden="true">›</span></button>`;
 const sncHeading=(text)=>`<div class="section-head snc-title"><div class="section-glyph"><img src="assets/sindrome-4.png" alt=""></div><div><h2>${text}</h2></div></div>`;
+const respHeading=(text)=>`<div class="section-head resp-title"><div class="section-glyph"><img src="assets/sindrome-2.png" alt=""></div><div><h2>${text}</h2></div></div>`;
+/* Iconos vectoriales 3D para los botones respiratorios. Las fotos quedan solo dentro de los PDF. */
+const respIcon=(kind)=>{
+ const defs='<defs><linearGradient id="respGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".52" stop-color="#dff4ff"/><stop offset="1" stop-color="#a2ccdf"/></linearGradient><linearGradient id="respBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#81d3fc"/><stop offset="1" stop-color="#3189bd"/></linearGradient><linearGradient id="respRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8080"/><stop offset="1" stop-color="#c92843"/></linearGradient><filter id="respShade" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1" dy="2" stdDeviation="1.3" flood-color="#1d5775" flood-opacity=".26"/></filter></defs>';
+ const jar='<rect x="18" y="24" width="28" height="32" rx="8" fill="url(#respGlass)" stroke="#518eaa" stroke-width="1.6"/><path d="M21 45q11-3 22 0v5q-11 5-22 0z" fill="#e6c6a0" opacity=".95"/><rect x="16" y="18" width="32" height="10" rx="4" fill="url(#respBlue)" stroke="#3277a1" stroke-width="1.3"/><path d="M23 31v10" stroke="#fff" stroke-width="3" opacity=".8" stroke-linecap="round"/>';
+ let art='';
+ if(kind==='aspirado') art=jar+'<path d="M45 32q14-10 8-20" fill="none" stroke="#8fc3da" stroke-width="5" stroke-linecap="round"/><path d="M45 32q14-10 8-20" fill="none" stroke="#eefcff" stroke-width="2" stroke-linecap="round"/>';
+ else if(kind==='procedimiento') art=jar+'<path d="M12 9c5 0 7 3 8 6s4 4 9 2" fill="none" stroke="#2e799e" stroke-width="5" stroke-linecap="round"/><path d="M13 9c5 0 7 3 8 6s4 4 9 2" fill="none" stroke="#b6ecfb" stroke-width="2" stroke-linecap="round"/><circle cx="48" cy="13" r="9" fill="url(#respBlue)" stroke="#2e7199"/><path d="M48 8v10m-5-5h10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>';
+ else if(kind==='nohacer') art='<circle cx="32" cy="32" r="23" fill="url(#respRed)" stroke="#b02a3b" stroke-width="1.8"/><path d="M23 23 41 41M41 23 23 41" fill="none" stroke="white" stroke-width="8" stroke-linecap="round"/>';
+ else if(kind==='transporte') art='<rect x="11" y="11" width="42" height="42" rx="15" fill="url(#respGlass)" stroke="#4c8da9" stroke-width="1.6"/><rect x="9" y="14" width="10" height="36" rx="4" fill="#e7ae54" stroke="#a8792e"/><rect x="45" y="14" width="10" height="36" rx="4" fill="#e7ae54" stroke="#a8792e"/><rect x="24" y="23" width="16" height="23" rx="5" fill="url(#respGlass)" stroke="#4985aa"/><rect x="23" y="19" width="18" height="8" rx="3" fill="url(#respBlue)"/><path d="M27 37h10" stroke="#d5b08a" stroke-width="5" stroke-linecap="round"/>';
+ return '<svg viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false">'+defs+'<g filter="url(#respShade)">'+art+'</g></svg>';
+};
+const respItem=(id,title,desc,kind,warning=false)=>`<button class="item visual-icon resp-nav ${warning?'resp-warning':''}" onclick="go('${id}')"><span class="ico">${respIcon(kind)}</span><span><strong>${title}</strong><small>${desc}</small></span><span aria-hidden="true">›</span></button>`;
 const groups=[['Bacteriemias y sepsis','drop'],['Infecciones respiratorias','wind'],['Infecciones urinarias','flask'],['Infecciones del SNC','brain'],['Infecciones gastrointestinales','gut'],['Piel y tejidos blandos','band'],['Infecciones osteoarticulares','bone'],['Infecciones genitales','shield'],['Infecciones oculares','eye'],['Otras infecciones','more']];
 const app=document.querySelector('#app');
 const notice='<div class="notice"><b>MICROGUÍA · Demo en revisión.</b> Documentos docentes aportados pendientes de validación institucional y clínica para su uso asistencial.</div>';
@@ -171,17 +206,28 @@ const documents={
  transport:{title:'Transporte y conservación',path:'media/transport.pdf',preview:'media/preview/transport.webp'},
  'cat-procedimiento':{title:'Catéter intravascular · Procedimiento',path:'media/cateter-procedimiento.pdf',preview:'media/preview/cateter-procedimiento.webp',parent:'cateteres',group:'Catéteres intravasculares'},
  'cat-no-hacer':{title:'Catéteres · QUÉ NO HACER',path:'media/cateter-no-hacer.pdf',preview:'media/preview/cateter-no-hacer.webp',parent:'cateteres',group:'Catéteres intravasculares'},
- 'snc-lcr':{title:'LCR · Normas de recogida',path:'media/snc-lcr.pdf',preview:'media/preview/snc-lcr.webp',parent:'snc',group:'Infecciones del SNC'}
+ 'snc-lcr':{title:'LCR · Normas de recogida',path:'media/snc-lcr.pdf',preview:'media/preview/snc-lcr.webp',parent:'snc',group:'Infecciones del SNC'},
+ 'resp-aspirado-procedimiento':{title:'Aspirado nasofaríngeo · Procedimiento',path:'media/resp-aspirado-procedimiento.pdf',preview:'media/preview/resp-aspirado-procedimiento.webp',parent:'resp-aspirado',group:'Aspirado nasofaríngeo'},
+ 'resp-aspirado-no-hacer':{title:'Aspirado nasofaríngeo · QUÉ NO HACER',path:'media/resp-aspirado-no-hacer.pdf',preview:'media/preview/resp-aspirado-no-hacer.webp',parent:'resp-aspirado',group:'Aspirado nasofaríngeo'},
+ 'resp-aspirado-transporte':{title:'Aspirado nasofaríngeo · Transporte y conservación',path:'media/resp-aspirado-transporte.pdf',preview:'media/preview/resp-aspirado-transporte.webp',parent:'resp-aspirado',group:'Aspirado nasofaríngeo'}
 };
 function go(id){if(location.hash.slice(1)===id){render();return}location.hash=id}
 function render(){
  let id=location.hash.slice(1)||'home';
- document.body.dataset.context=(id==='contacts'||id==='cat-contacts'||id==='samples')?'neutral':((id==='no-hacer'||id==='cat-no-hacer')?'warning':(id.startsWith('snc')?'snc':'bacteriemias'));
+ document.body.dataset.context=(id==='contacts'||id==='cat-contacts'||id==='samples')?'neutral':((id==='no-hacer'||id==='cat-no-hacer')?'warning':(id.startsWith('snc')?'snc':(id.startsWith('resp-')||id==='resp')?'resp':'bacteriemias'));
  let html='';
  if(id==='home'){
-  html=notice+'<input id="search" type="search" placeholder="Buscar síndrome o muestra…" aria-label="Buscar síndrome o muestra"><h2>Síndromes infecciosos</h2><div class="grid" id="tiles">'+groups.map((g,i)=>`<button class="tile" data-search="${g[0]} ${i===0?'hemocultivos catéteres adultos pediatría sangre':i===3?'lcr punción lumbar derivaciones externas internas sistema nervioso central':''}" onclick="go('${i===0?'bacteriemias':i===3?'snc':'pending-'+i}')"><span class="ico"><img src="assets/sindrome-${i+1}.png" alt="" loading="lazy"></span><strong>${g[0]}</strong><span class="muted">${i===0?'Hemocultivos y catéteres':i===3?'Obtención de LCR':'En desarrollo'}</span></button>`).join('')+'</div><p id="empty" hidden>No se encontraron resultados.</p>';
+  html=notice+'<input id="search" type="search" placeholder="Buscar síndrome o muestra…" aria-label="Buscar síndrome o muestra"><h2>Síndromes infecciosos</h2><div class="grid" id="tiles">'+groups.map((g,i)=>`<button class="tile" data-search="${g[0]} ${i===0?'hemocultivos catéteres adultos pediatría sangre':i===3?'lcr punción lumbar derivaciones externas internas sistema nervioso central':i===1?'respiratorias aspirado nasofaríngeo':''}" onclick="go('${i===0?'bacteriemias':i===1?'resp':i===3?'snc':'pending-'+i}')"><span class="ico"><img src="assets/sindrome-${i+1}.png" alt="" loading="lazy"></span><strong>${g[0]}</strong><span class="muted">${i===0?'Hemocultivos y catéteres':i===1?'Aspirado nasofaríngeo':i===3?'Obtención de LCR':'En desarrollo'}</span></button>`).join('')+'</div><p id="empty" hidden>No se encontraron resultados.</p>';
  }else if(id==='samples'||id==='bacteriemias'){
   html=back('home','Inicio')+sectionHead('bottles',id==='samples'?'Índice de muestras':'Bacteriemias y sepsis')+item('hemo','bottles','Hemocultivos','Procedimientos, material, vídeo y contactos',false,true)+item('cateteres','catheter','Catéteres intravasculares','Procedimiento, QUÉ NO HACER y contactos',false,true);
+ }else if(id==='resp'){
+  html=back('home','Inicio')+respHeading('Infecciones respiratorias')+notice
+   +respItem('resp-aspirado','Aspirado nasofaríngeo','Procedimiento, QUÉ NO HACER y transporte','aspirado');
+ }else if(id==='resp-aspirado'){
+  html=back('resp','Infecciones respiratorias')+respHeading('Aspirado nasofaríngeo')+notice
+   +respItem('resp-aspirado-procedimiento','Procedimiento','Seis pasos ilustrados · Volumen orientativo 1–3 mL','procedimiento')
+   +respItem('resp-aspirado-no-hacer','QUÉ NO HACER','Seis errores de recogida y manipulación','nohacer',true)
+   +respItem('resp-aspirado-transporte','Transporte y conservación','Envío inmediato · 2–8 °C si hay demora · Tubos 190, 290 y 390','transporte');
  }else if(id==='snc'){
   html=back('home','Inicio')+sncHeading('Infecciones del SNC')+notice
    +sncItem('snc-lcr','file','LCR: asepsia y volúmenes','Ficha clínica en PDF · Serología y obtención')
@@ -222,7 +268,7 @@ function render(){
  }else if(id.startsWith('pending-')&&groups[Number(id.split('-')[1])]){
   html=back('home','Inicio')+`<h2>${groups[Number(id.split('-')[1])][0]}</h2><div class="panel">Sección en desarrollo. Todavía no hay procedimientos disponibles.</div>`;
  }else{location.hash='home';return}
- app.innerHTML=html+'<div class="footer">MICROGUÍA · Prototipo v0.5.11<br>Servicio de Microbiología · Hospital Universitario La Paz<br>Uso de demostración · Contenidos pendientes de validación</div>';
+ app.innerHTML=html+'<div class="footer">MICROGUÍA · Prototipo v0.5.14<br>Servicio de Microbiología · Hospital Universitario La Paz<br>Uso de demostración · Contenidos pendientes de validación</div>';
  const search=document.querySelector('#search');if(search)search.addEventListener('input',()=>{let normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let n=0;document.querySelectorAll('.tile').forEach(t=>{let show=normal(t.dataset.search).includes(normal(search.value.trim()));t.hidden=!show;t.style.display=show?'':'none';if(show)n++});document.querySelector('#empty').hidden=n!==0});
  window.scrollTo(0,0);
 }
